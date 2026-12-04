@@ -47,6 +47,7 @@
     }
 
     :root {
+      --s: min(1vw, calc((100vh - 96px) / 61.5), 16px);
       --bg: #f2f2f0;
       --ink: #000;
       --accent: #606c38;
@@ -78,7 +79,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 24px;
+      gap: calc(var(--s) * 1.5);
       height: 100%;
       max-width: 1600px;
       margin: 0 auto;
@@ -107,34 +108,34 @@
     .header {
       grid-column: 1 / 4;
       grid-row: 1;
-      padding: 40px 48px;
+      padding: calc(var(--s) * 1.75) calc(var(--s) * 3);
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     .header .label {
-      margin-bottom: 20px;
+      margin-bottom: calc(var(--s) * 1.25);
     }
 
     .header .name {
       font-weight: 300;
-      font-size: clamp(72px, 10vw, 140px);
+      font-size: calc(var(--s) * 8.75);
       line-height: 1;
       letter-spacing: -0.025em;
-      margin-bottom: 8px;
+      margin-bottom: calc(var(--s) * 0.5);
     }
 
     .header .title {
-      font-size: 12px;
+      font-size: calc(var(--s) * 0.75);
       letter-spacing: 0.34em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: calc(var(--s) * 1.5);
     }
 
     .header .desc {
-      font-size: 16px;
+      font-size: calc(var(--s) * 1);
       line-height: 1.7;
       color: var(--muted);
       max-width: 80%;
@@ -143,17 +144,17 @@
     .work {
       grid-column: 4 / 6;
       grid-row: 1;
-      padding: 40px 44px;
+      padding: calc(var(--s) * 2.5) calc(var(--s) * 2.75);
       display: flex;
       flex-direction: column;
     }
 
     .work .label {
-      margin-bottom: 20px;
+      margin-bottom: calc(var(--s) * 1.25);
     }
 
     .work-text {
-      font-size: 16px;
+      font-size: calc(var(--s) * 1);
       line-height: 1.7;
       color: var(--muted);
       flex: 1;
@@ -164,12 +165,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 24px;
+      padding: calc(var(--s) * 1) calc(var(--s) * 1.5);
       margin-top: auto;
       border: 1px solid var(--ink);
       text-decoration: none;
       color: var(--ink);
-      font-size: 13px;
+      font-size: calc(var(--s) * 0.8125);
       letter-spacing: 0.16em;
       text-transform: uppercase;
       transition: background 0.2s, color 0.2s;
@@ -181,7 +182,7 @@
     }
 
     .work-link .arrow {
-      font-size: 14px;
+      font-size: calc(var(--s) * 0.875);
       transition: transform 0.3s;
     }
 
@@ -192,13 +193,13 @@
     .about {
       grid-column: 1 / 4;
       grid-row: 2;
-      padding: 32px 32px;
+      padding: calc(var(--s) * 2);
       display: flex;
       flex-direction: column;
     }
 
     .about .label {
-      margin-bottom: 16px;
+      margin-bottom: calc(var(--s) * 1);
     }
 
     .skills-grid {
@@ -207,7 +208,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 8px;
+      gap: calc(var(--s) * 0.5);
     }
 
     .skill {
@@ -215,13 +216,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: calc(var(--s) * 0.9375);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
       transition: border-color 0.3s, color 0.3s;
       text-align: center;
-      padding: 12px;
+      padding: calc(var(--s) * 0.75);
     }
 
     .skill:hover {
@@ -231,7 +232,7 @@
 
     .skill em {
       color: var(--muted);
-      font-size: 11px;
+      font-size: calc(var(--s) * 0.6875);
       font-style: italic;
     }
 
@@ -268,42 +269,49 @@
     .projects {
       grid-column: 4 / 6;
       grid-row: 2;
-      padding: 32px 36px;
+      padding: calc(var(--s) * 2) calc(var(--s) * 2.25);
       display: flex;
       flex-direction: column;
       cursor: pointer;
     }
 
     .projects .label {
-      margin-bottom: 16px;
+      margin-bottom: calc(var(--s) * 1);
     }
 
     .p-strip {
       overflow: hidden;
       border: 1px solid var(--line);
       flex: 1;
-      min-height: 54px;
+      min-height: calc(var(--s) * 3.375);
       display: flex;
       align-items: center;
     }
 
     .p-track {
-      display: inline-flex;
+      display: flex;
+      width: max-content;
       align-items: center;
-      gap: 40px;
       white-space: nowrap;
-      padding: 0 20px;
       animation: marquee 22s linear infinite;
+      will-change: transform;
+    }
+
+    .p-group {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--s) * 2.5);
+      padding-right: calc(var(--s) * 2.5);
     }
 
     .p-track span {
-      font-size: 18px;
+      font-size: calc(var(--s) * 1.125);
       letter-spacing: 0.02em;
       color: var(--muted);
     }
 
     .p-track i {
-      font-size: 8px;
+      font-size: calc(var(--s) * 0.5);
       color: var(--accent);
       font-style: normal;
     }
@@ -314,9 +322,9 @@
     }
 
     .p-desc {
-      font-size: 14px;
+      font-size: calc(var(--s) * 0.875);
       color: var(--muted);
-      margin: 14px 0 16px;
+      margin: calc(var(--s) * 0.875) 0 calc(var(--s) * 1);
       text-transform: uppercase;
       letter-spacing: 0.15em;
     }
@@ -326,12 +334,12 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 18px 24px;
+      padding: calc(var(--s) * 1.125) calc(var(--s) * 1.5);
       border: 1px solid var(--ink);
       background: var(--accent);
       color: var(--bg);
       text-decoration: none;
-      font-size: 13px;
+      font-size: calc(var(--s) * 0.8125);
       letter-spacing: 0.16em;
       text-transform: uppercase;
       font-family: inherit;
@@ -343,7 +351,7 @@
     }
 
     .p-btn .arrow {
-      font-size: 14px;
+      font-size: calc(var(--s) * 0.875);
       transition: transform 0.3s;
     }
 
@@ -354,13 +362,13 @@
     .conn {
       grid-column: 1 / 3;
       grid-row: 3;
-      padding: 24px 28px;
+      padding: calc(var(--s) * 1.5) calc(var(--s) * 1.75);
       display: flex;
       flex-direction: column;
     }
 
     .conn .label {
-      margin-bottom: 12px;
+      margin-bottom: calc(var(--s) * 0.75);
     }
 
     .cubes-grid {
@@ -369,7 +377,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-auto-rows: minmax(0, 1fr);
-      gap: 8px;
+      gap: calc(var(--s) * 0.5);
     }
 
     .cube {
@@ -378,12 +386,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: calc(var(--s) * 0.1875);
       text-decoration: none;
       color: var(--ink);
       transition: background 0.2s, border-color 0.2s;
       min-height: 0;
-      padding: 4px;
+      padding: calc(var(--s) * 0.25);
     }
 
     .cube:hover {
@@ -396,19 +404,19 @@
     }
 
     .cube-icon {
-      font-size: 0.9rem;
+      font-size: calc(var(--s) * 0.9);
       line-height: 1;
       color: var(--accent);
     }
 
     .cube-title {
-      font-size: 0.95rem;
+      font-size: calc(var(--s) * 0.95);
       line-height: 1.1;
       letter-spacing: 0.02em;
     }
 
     .cube-desc {
-      font-size: 8px;
+      font-size: calc(var(--s) * 0.5);
       line-height: 1.2;
       letter-spacing: 0.22em;
       color: var(--muted);
@@ -419,13 +427,13 @@
     .shop {
       grid-column: 3 / 5;
       grid-row: 3;
-      padding: 28px 32px;
+      padding: calc(var(--s) * 1.75) calc(var(--s) * 2);
       display: flex;
       flex-direction: column;
     }
 
     .shop .label {
-      margin-bottom: 16px;
+      margin-bottom: calc(var(--s) * 1);
     }
 
     .f-wrapper {
@@ -445,7 +453,7 @@
     .f-item {
       position: absolute;
       inset: 0;
-      padding: 20px 24px;
+      padding: calc(var(--s) * 1.25) calc(var(--s) * 1.5);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -462,38 +470,38 @@
     }
 
     .f-icon {
-      font-size: 1.4rem;
+      font-size: calc(var(--s) * 1.4);
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: calc(var(--s) * 0.5);
     }
 
     .f-item h3 {
       font-weight: 300;
-      font-size: clamp(20px, 2.4vw, 28px);
+      font-size: calc(var(--s) * 1.75);
       letter-spacing: -0.01em;
       line-height: 1;
       margin-bottom: 6px;
     }
 
     .f-item p {
-      font-size: 13px;
+      font-size: calc(var(--s) * 0.8125);
       color: var(--muted);
       line-height: 1.6;
-      margin-bottom: 12px;
+      margin-bottom: calc(var(--s) * 0.75);
       max-width: 85%;
     }
 
     .f-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
+      gap: calc(var(--s) * 0.5);
+      font-size: calc(var(--s) * 0.6875);
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
       text-decoration: none;
       border-bottom: 1px solid var(--accent);
-      padding-bottom: 4px;
+      padding-bottom: calc(var(--s) * 0.25);
       transition: gap 0.3s;
     }
 
@@ -513,12 +521,12 @@
       border: none;
       border-right: 1px solid var(--line);
       color: var(--ink);
-      padding: 10px 0;
+      padding: calc(var(--s) * 0.625) 0;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 12px;
+      font-size: calc(var(--s) * 0.75);
       transition: background 0.2s;
     }
 
@@ -532,14 +540,14 @@
 
     .f-dots {
       display: flex;
-      gap: 6px;
+      gap: calc(var(--s) * 0.375);
       align-items: center;
-      padding: 0 16px;
+      padding: 0 calc(var(--s) * 1);
     }
 
     .f-dot {
-      width: 7px;
-      height: 7px;
+      width: calc(var(--s) * 0.4375);
+      height: calc(var(--s) * 0.4375);
       border: 1px solid var(--muted);
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
@@ -553,7 +561,7 @@
     .botbar {
       grid-column: 5 / 6;
       grid-row: 3;
-      padding: 28px 24px;
+      padding: calc(var(--s) * 1.75) calc(var(--s) * 1.5);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -566,29 +574,29 @@
     }
 
     .botbar .label {
-      margin-bottom: 16px;
+      margin-bottom: calc(var(--s) * 1);
       color: var(--bg);
     }
 
     .projects-text {
-      font-size: clamp(24px, 2.4vw, 34px);
+      font-size: calc(var(--s) * 2.125);
       line-height: 1.05;
       letter-spacing: -0.02em;
       color: var(--bg);
-      margin-bottom: 16px;
+      margin-bottom: calc(var(--s) * 1);
     }
 
     .botbar-sub {
       display: block;
-      font-size: 13px;
+      font-size: calc(var(--s) * 0.8125);
       letter-spacing: 0;
-      margin-top: 10px;
+      margin-top: calc(var(--s) * 0.625);
       opacity: 0.75;
       line-height: 1.4;
     }
 
     .botbar-foot {
-      font-size: 10px;
+      font-size: calc(var(--s) * 0.625);
       letter-spacing: 0.4em;
       text-transform: uppercase;
       color: rgba(242, 242, 240, 0.75);
@@ -627,6 +635,10 @@
     }
 
     @media (max-width: 900px) {
+      :root {
+        --s: 16px;
+      }
+
       body {
         padding: 16px;
         height: auto;
@@ -725,7 +737,7 @@
         <div class="skill s-js">JavaScript</div>
         <div class="skill s-three">Node.js</div>
         <div class="skill s-uiux">PostgreSQL <em>16 + JSONB</em></div>
-        <div class="skill s-gfx">Electron</div>
+        <div class="skill s-gfx">Rust<em>(meh)</em></div>
         <div class="skill s-supa">Fastify</div>
       </div>
     </div>
@@ -734,8 +746,12 @@
       <div class="label">PROJECTS</div>
       <div class="p-strip">
         <div class="p-track">
-          <span>MADAR</span><i>◆</i><span>PAZATOR</span><i>◆</i><span>RUN-N-NOT GUN</span><i>◆</i><span>DERC_</span><i>◆</i><span>GAULT</span><i>◆</i><span>UNMANNED</span><i>◆</i><span>CRUBS</span><i>◆</i><span>BURNING IN HEAVEN</span><i>◆</i><span>MERIT COMMONS</span><i>◆</i>
-          <span>MADAR</span><i>◆</i><span>PAZATOR</span><i>◆</i><span>RUN-N-NOT GUN</span><i>◆</i><span>DERC_</span><i>◆</i><span>GAULT</span><i>◆</i><span>UNMANNED</span><i>◆</i><span>CRUBS</span><i>◆</i><span>BURNING IN HEAVEN</span><i>◆</i><span>MERIT COMMONS</span><i>◆</i>
+          <div class="p-group">
+            <span>MADAR</span><i>◆</i><span>PAZATOR</span><i>◆</i><span>RUN-N-NOT GUN</span><i>◆</i><span>DERC_</span><i>◆</i><span>GAULT</span><i>◆</i><span>UNMANNED</span><i>◆</i><span>CRUBS</span><i>◆</i><span>BURNING IN HEAVEN</span><i>◆</i><span>MERIT COMMONS</span><i>◆</i><span>FACET</span><i>◆</i><span>NUCLEARISM</span><i>◆</i>
+          </div>
+          <div class="p-group">
+            <span>MADAR</span><i>◆</i><span>PAZATOR</span><i>◆</i><span>RUN-N-NOT GUN</span><i>◆</i><span>DERC_</span><i>◆</i><span>GAULT</span><i>◆</i><span>UNMANNED</span><i>◆</i><span>CRUBS</span><i>◆</i><span>BURNING IN HEAVEN</span><i>◆</i><span>MERIT COMMONS</span><i>◆</i><span>FACET</span><i>◆</i><span>NUCLEARISM</span><i>◆</i>
+          </div>
         </div>
       </div>
       <p class="p-desc">A shelf of games &amp; apps.</p>
@@ -782,22 +798,16 @@
             <a href="https://aix-32.github.io/Pazator/" class="f-link">Try →</a>
           </div>
           <div class="f-item">
-            <i class="fas fa-book f-icon"></i>
-            <h3>Merit Commons</h3>
-            <p>Economic manifesto, a new system based on contribution.</p>
-            <a href="https://aix-32.github.io/Meritcommons/" class="f-link">Read book →</a>
+            <i class="fas fa-radiation f-icon"></i>
+            <h3>Nuclearism</h3>
+            <p>Upcoming first-person survival game. Mine, craft, build machines and wire power while the world grows more radioactive every day.</p>
+            <a href="https://aix-32.github.io/nuclearism/" class="f-link">View →</a>
           </div>
           <div class="f-item">
             <i class="fas fa-book f-icon"></i>
             <h3>BURNING IN HEAVEN.</h3>
             <p>A story about what if god wasnt what we thought he was.</p>
             <a href="https://aix-32.github.io/BURNINGINHEAVEN" class="f-link">View →</a>
-          </div>
-          <div class="f-item">
-            <i class="fas fa-cubes f-icon"></i>
-            <h3>crubs</h3>
-            <p>A small text based farming game</p>
-            <a href="https://aix-32.github.io/crubs/" class="f-link">Play →</a>
           </div>
         </div>
         <div class="f-nav">

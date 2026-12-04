@@ -8,6 +8,20 @@
   <meta name="description" content="The games and apps of AIX/Zi.">
   <meta name="theme-color" content="#f2f2f0">
 
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aix-32.github.io/Xyper/projects/">
+  <meta property="og:title" content="Zi//PROJECTS">
+  <meta property="og:description" content="The games and apps of AIX/Zi.">
+  <meta property="og:image" content="https://aix-32.github.io/Xyper/projects/assets/shop.png">
+  <meta property="og:image:width" content="2382">
+  <meta property="og:image:height" content="1679">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://aix-32.github.io/Xyper/projects/">
+  <meta name="twitter:title" content="Zi//PROJECTS">
+  <meta name="twitter:description" content="The games and apps of AIX/Zi.">
+  <meta name="twitter:image" content="https://aix-32.github.io/Xyper/projects/assets/shop.png">
+
   <link rel="icon" href="../favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -245,6 +259,19 @@
       transition: transform 0.4s;
     }
 
+    .vibe {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      padding: 4px 8px;
+    }
+
     .card:hover .cover img {
       transform: rotate(-5deg) scale(1.42);
     }
@@ -349,7 +376,7 @@
     <div class="nav">
       <div class="nav-left">
         <a href="../index.html" class="back">← main</a>
-        <div class="logo">Zi<span>//</span>PROJECTS</div>
+        <div class="logo">Zi<span>//</span>SHOP</div>
       </div>
       <a href="https://discord.gg/jX4Nm9Hq8P" target="_blank" class="cart">
         <i class="fab fa-discord"></i>
@@ -402,7 +429,7 @@
       </a>
 
       <a class="card" data-tag="game" href="https://aix-32.github.io/crubs/">
-        <div class="cover"><img src="assets/crubs.png" alt="Crubs"></div>
+        <div class="cover"><img src="assets/crubs.png" alt="Crubs"><span class="vibe">!VIBECODED!</span></div>
         <div class="card-body">
           <div class="card-title">Crubs</div>
           <div class="card-tag">game</div>
@@ -422,7 +449,7 @@
       </a>
 
       <a class="card" data-tag="game" href="https://aix-32.github.io/Gualt">
-        <div class="cover"><img src="assets/gualt.png" alt="Gualt"></div>
+        <div class="cover"><img src="assets/gualt.png" alt="Gualt"><span class="vibe">!VIBECODED!</span></div>
         <div class="card-body">
           <div class="card-title">Gault</div>
           <div class="card-tag">game</div>
@@ -458,6 +485,26 @@
           <div class="card-tag">story</div>
           <div class="card-desc">A manifesto of labor, creation and justice.</div>
           <div class="card-foot"><span>Read</span><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+
+      <a class="card" data-tag="app" href="https://facetz.github.io/">
+        <div class="cover"><img src="assets/facet.png" alt="Facet"></div>
+        <div class="card-body">
+          <div class="card-title">Facet</div>
+          <div class="card-tag">app</div>
+          <div class="card-desc">An old game launcher for bloxd.io.</div>
+          <div class="card-foot"><span>Visit</span><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+
+      <a class="card" data-tag="game" href="https://aix-32.github.io/nuclearism/">
+        <div class="cover"><img src="assets/nuclearism.png" alt="Nuclearism"></div>
+        <div class="card-body">
+          <div class="card-title">Nuclearism</div>
+          <div class="card-tag">game</div>
+          <div class="card-desc">Upcoming first-person survival game. Mine, craft, build machines and wire power while the world grows more radioactive every day.</div>
+          <div class="card-foot"><span>Play</span><i class="fas fa-arrow-right"></i></div>
         </div>
       </a>
     </div>
