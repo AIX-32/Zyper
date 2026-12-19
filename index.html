@@ -603,6 +603,69 @@
       margin-top: auto;
     }
 
+    .outdated {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(17, 17, 17, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .outdated-card {
+      width: min(760px, 100%);
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: clamp(30px, 5vw, 68px) clamp(22px, 4vw, 56px);
+      text-align: center;
+    }
+
+    .outdated-kicker {
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .outdated-title {
+      font-weight: 300;
+      font-size: clamp(44px, 8vw, 96px);
+      line-height: 0.98;
+      margin-bottom: 18px;
+    }
+
+    .outdated-copy {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto 30px;
+    }
+
+    .outdated-link {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      padding: 17px 30px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .outdated-link:hover,
+    .outdated-link:focus-visible {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
     .gif-popup {
       position: fixed;
       top: 0;
@@ -824,6 +887,15 @@
       <div class="botbar-foot">Check out the stuff.</div>
     </a>
 
+  </div>
+
+  <div class="outdated" role="dialog" aria-modal="true" aria-labelledby="outdatedTitle">
+    <div class="outdated-card">
+      <div class="outdated-kicker">Old portfolio</div>
+      <h2 class="outdated-title" id="outdatedTitle">This one is outdated.</h2>
+      <p class="outdated-copy">The new portfolio is live and replaces this page.</p>
+      <a class="outdated-link" href="https://aix-32.github.io/Zi/">Go to the new one</a>
+    </div>
   </div>
 
   <div class="gif-popup">
